@@ -1,0 +1,11 @@
+private
+→ Same class only
+
+default
+→ Same package
+
+protected
+→ Same package + child class
+
+public
+→ Everywhere

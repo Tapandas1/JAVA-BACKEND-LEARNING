@@ -1,0 +1,153 @@
+/*
+========================================================
+                    RESULTSET
+========================================================
+
+ResultSet contains the data returned by a SELECT query.
+
+
+Example:
+
+ResultSet result =
+        statement.executeQuery();
+
+
+========================================================
+BASIC FLOW
+========================================================
+
+SELECT
+  ↓
+executeQuery()
+  ↓
+ResultSet
+  ↓
+result.next()
+  ↓
+Read columns
+
+
+========================================================
+MOVING THROUGH ROWS
+========================================================
+
+while (result.next()) {
+
+    // read current row
+
+}
+
+
+next()
+↓
+Moves cursor to the next row.
+
+Returns:
+
+true
+→ row exists
+
+false
+→ no more rows
+
+
+========================================================
+READING COLUMNS
+========================================================
+
+By column name:
+
+result.getInt("id");
+
+result.getString("name");
+
+result.getDouble("salary");
+
+
+By column number:
+
+result.getInt(1);
+
+result.getString(2);
+
+
+Prefer column names because they are easier to read.
+
+
+========================================================
+EXECUTION METHODS
+========================================================
+
+SELECT:
+
+executeQuery()
+        ↓
+ResultSet
+
+
+INSERT / UPDATE / DELETE:
+
+executeUpdate()
+        ↓
+int number of affected rows
+
+
+========================================================
+PREPARED STATEMENT + RESULTSET
+========================================================
+
+String sql =
+    "SELECT * FROM employees " +
+    "WHERE department = ?";
+
+
+PreparedStatement statement =
+    connection.prepareStatement(sql);
+
+
+statement.setString(1, "IT");
+
+
+ResultSet result =
+    statement.executeQuery();
+
+
+while (result.next()) {
+
+    String name =
+        result.getString("name");
+}
+
+
+========================================================
+IMPORTANT
+========================================================
+
+Always close:
+
+ResultSet
+PreparedStatement
+Connection
+
+
+========================================================
+JDBC FLOW
+========================================================
+
+Connection
+     ↓
+PreparedStatement
+     ↓
+Set parameters
+     ↓
+executeQuery()
+     ↓
+ResultSet
+     ↓
+result.next()
+     ↓
+Read columns
+
+
+========================================================
+*/

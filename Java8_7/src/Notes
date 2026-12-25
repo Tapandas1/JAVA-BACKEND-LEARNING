@@ -1,0 +1,277 @@
+/*
+========================================================
+                    JAVA 8+
+========================================================
+
+
+1. LAMBDA
+--------------------------------------------------------
+
+Short way to provide behavior.
+
+Syntax:
+
+(parameter) -> expression
+
+Example:
+
+name -> name.toUpperCase()
+
+
+========================================================
+2. FUNCTIONAL INTERFACE
+--------------------------------------------------------
+
+Interface containing exactly ONE abstract method.
+
+Example:
+
+@FunctionalInterface
+interface Calculator {
+
+    int calculate(int a, int b);
+}
+
+
+========================================================
+3. PREDICATE
+--------------------------------------------------------
+
+Used for checking conditions.
+
+Input  → Yes
+Output → boolean
+
+Method:
+
+test()
+
+Example:
+
+Predicate<Integer> adult =
+        age -> age >= 18;
+
+
+========================================================
+4. CONSUMER
+--------------------------------------------------------
+
+Consumes input and performs an action.
+
+Input  → Yes
+Output → Nothing
+
+Method:
+
+accept()
+
+Example:
+
+Consumer<String> print =
+        name -> System.out.println(name);
+
+
+========================================================
+5. SUPPLIER
+--------------------------------------------------------
+
+Provides a value.
+
+Input  → No
+Output → Yes
+
+Method:
+
+get()
+
+Example:
+
+Supplier<String> company =
+        () -> "TCS";
+
+
+========================================================
+6. FUNCTION
+--------------------------------------------------------
+
+Transforms input into output.
+
+Input  → Yes
+Output → Yes
+
+Method:
+
+apply()
+
+Example:
+
+Function<String, Integer> length =
+        name -> name.length();
+
+
+========================================================
+7. METHOD REFERENCE
+--------------------------------------------------------
+
+Shorter Lambda when calling an existing method.
+
+Lambda:
+
+name -> System.out.println(name)
+
+Method reference:
+
+System.out::println
+
+
+Syntax:
+
+ClassName::methodName
+
+
+========================================================
+8. STREAM
+--------------------------------------------------------
+
+Used to process collection data.
+
+Example:
+
+employees.stream()
+        .filter(...)
+        .map(...)
+        .sorted(...)
+        .toList();
+
+
+Common operations:
+
+filter()
+map()
+sorted()
+distinct()
+limit()
+skip()
+
+forEach()
+collect()
+toList()
+count()
+reduce()
+findFirst()
+anyMatch()
+allMatch()
+
+
+========================================================
+9. OPTIONAL
+--------------------------------------------------------
+
+Represents a value that may or may not exist.
+
+Example:
+
+Optional<Employee>
+
+
+Important methods:
+
+of()
+empty()
+isPresent()
+ifPresent()
+orElse()
+orElseGet()
+orElseThrow()
+
+
+Common Spring Data example:
+
+employeeRepository.findById(id)
+
+returns:
+
+Optional<Employee>
+
+
+========================================================
+10. DATE/TIME API
+========================================================
+
+LocalDate
+→ date only
+
+LocalTime
+→ time only
+
+LocalDateTime
+→ date + time
+
+Period
+→ difference between dates
+
+Duration
+→ difference between times
+
+
+========================================================
+INDUSTRY CONNECTION
+========================================================
+
+Lambda
+→ Collections
+→ Streams
+→ Spring APIs
+
+Predicate
+→ filtering
+
+Function
+→ transformation
+
+Consumer
+→ processing
+
+Supplier
+→ creating/providing values
+
+Streams
+→ processing database/API results
+
+Optional
+→ handling possibly missing data
+
+LocalDate/LocalDateTime
+→ database timestamps and dates
+
+
+========================================================
+MEMORY TRICK
+========================================================
+
+Predicate
+→ CHECK
+
+Consumer
+→ DO
+
+Supplier
+→ GIVE
+
+Function
+→ TRANSFORM
+
+Stream
+→ PROCESS
+
+Optional
+→ MAY EXIST
+
+LocalDate
+→ DATE
+
+LocalDateTime
+→ DATE + TIME
+
+========================================================
+*/

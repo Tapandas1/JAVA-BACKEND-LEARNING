@@ -1,0 +1,219 @@
+/*
+========================================================
+          SPRING CORE — PROJECT 1
+             WITHOUT SPRING
+========================================================
+
+
+1. DEPENDENCY
+--------------------------------------------------------
+
+A dependency is an object that another object needs
+to perform its job.
+
+Example:
+
+Car needs Engine.
+
+Therefore:
+
+Engine = dependency
+Car = dependent object
+
+
+========================================================
+2. DEPENDENCY INJECTION
+--------------------------------------------------------
+
+Instead of Car creating Engine itself:
+
+BAD / TIGHTER COUPLING:
+
+class Car {
+
+    private Engine engine =
+            new Engine();
+}
+
+
+We provide Engine from outside:
+
+class Car {
+
+    private Engine engine;
+
+    public Car(Engine engine) {
+
+        this.engine = engine;
+    }
+}
+
+
+This is Constructor Dependency Injection.
+
+
+========================================================
+3. CONSTRUCTOR INJECTION
+--------------------------------------------------------
+
+Dependency is provided through constructor.
+
+Example:
+
+Engine engine =
+        new Engine();
+
+Car car =
+        new Car(engine);
+
+
+Car receives Engine through constructor.
+
+
+========================================================
+4. MANUAL DEPENDENCY MANAGEMENT
+--------------------------------------------------------
+
+Without Spring:
+
+Main is responsible for:
+
+1. Creating objects
+2. Connecting objects
+3. Providing dependencies
+
+
+Example:
+
+Engine engine =
+        new Engine();
+
+Car car =
+        new Car(engine);
+
+
+========================================================
+5. TIGHT COUPLING
+--------------------------------------------------------
+
+If Car directly creates Engine:
+
+class Car {
+
+    private Engine engine =
+            new Engine();
+}
+
+
+Car becomes tightly coupled to Engine.
+
+Changing Engine implementation can require
+changes inside Car.
+
+
+========================================================
+6. LOOSE COUPLING
+--------------------------------------------------------
+
+Better approach:
+
+class Car {
+
+    private Engine engine;
+
+    public Car(Engine engine) {
+
+        this.engine = engine;
+    }
+}
+
+
+Car doesn't create Engine.
+
+Car only says:
+
+"I need an Engine."
+
+
+========================================================
+7. IMPORTANT
+========================================================
+
+Dependency Injection DOES NOT require Spring.
+
+DI can be done manually.
+
+Example:
+
+Engine engine =
+        new Engine();
+
+Car car =
+        new Car(engine);
+
+
+Spring simply automates dependency management.
+
+
+========================================================
+8. WHY SPRING?
+========================================================
+
+As applications become larger:
+
+Many classes
+     ↓
+Many dependencies
+     ↓
+Many objects
+     ↓
+Manual creation becomes difficult
+
+
+Spring provides:
+
+IoC Container
+     ↓
+Creates objects
+     ↓
+Manages objects
+     ↓
+Injects dependencies
+
+
+========================================================
+CURRENT FLOW
+========================================================
+
+WITHOUT SPRING:
+
+Main
+ ↓
+creates Engine
+ ↓
+creates Car
+ ↓
+injects Engine
+ ↓
+Car
+
+
+========================================================
+NEXT PROJECT
+========================================================
+
+WITH SPRING:
+
+Spring Container
+ ↓
+creates Engine Bean
+ ↓
+creates Car Bean
+ ↓
+injects Engine
+ ↓
+Car Bean
+
+
+========================================================
+*/

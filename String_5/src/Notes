@@ -1,0 +1,183 @@
+/*
+========================================================
+                 STRING IN JAVA
+========================================================
+
+1. STRING
+--------------------------------------------------------
+
+String is a class in Java.
+
+Example:
+
+String name = "Rahul";
+
+
+========================================================
+2. IMMUTABLE
+========================================================
+
+String is immutable.
+
+Once a String object is created,
+its content cannot be changed.
+
+Example:
+
+String name = "Rahul";
+
+name = "Amit";
+
+The original "Rahul" String was not modified.
+The variable now refers to another String.
+
+
+========================================================
+3. STRING POOL
+========================================================
+
+Java maintains a String Pool.
+
+Example:
+
+String a = "Java";
+String b = "Java";
+
+Java can reuse the same String object.
+
+Therefore:
+
+a == b
+
+is generally true in this example.
+
+
+========================================================
+4. == VS equals()
+========================================================
+
+==
+
+For objects:
+checks whether references point to
+the same object.
+
+.equals()
+
+Checks content equality when implemented
+appropriately by the class.
+
+For String:
+
+String a = new String("Java");
+String b = new String("Java");
+
+a == b
+→ false
+
+a.equals(b)
+→ true
+
+
+BACKEND RULE:
+
+Use .equals() when comparing String content.
+
+
+========================================================
+5. COMMON STRING METHODS
+========================================================
+
+length()
+toUpperCase()
+toLowerCase()
+contains()
+startsWith()
+endsWith()
+charAt()
+replace()
+substring()
+trim()
+strip()
+concat()
+
+
+========================================================
+6. STRINGBUILDER
+========================================================
+
+StringBuilder is mutable.
+
+Useful when repeatedly modifying/building text.
+
+Example:
+
+StringBuilder builder = new StringBuilder();
+
+builder.append("Hello");
+builder.append(" Java");
+
+String result = builder.toString();
+
+
+========================================================
+7. STRING VS STRINGBUILDER
+========================================================
+
+String
+→ immutable
+→ normal text
+
+StringBuilder
+→ mutable
+→ repeated modifications
+
+
+========================================================
+8. STRINGBUFFER
+========================================================
+
+StringBuffer is similar to StringBuilder
+but provides synchronized methods.
+
+For normal string building:
+
+StringBuilder is usually preferred.
+
+
+========================================================
+MEMORY TRICK
+========================================================
+
+String
+→ Can't modify the existing String object.
+
+StringBuilder
+→ Can modify its contents.
+
+
+========================================================
+INDUSTRY USAGE
+========================================================
+
+String:
+
+username
+email
+status
+employeeCode
+JWT token
+URL
+messages
+
+
+StringBuilder:
+
+dynamic text
+reports
+CSV generation
+repeated string construction
+
+
+========================================================
+*/

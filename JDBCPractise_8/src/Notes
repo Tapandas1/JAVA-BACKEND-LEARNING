@@ -1,0 +1,115 @@
+/*
+========================================================
+                    JDBC NOTES
+========================================================
+
+JDBC
+--------------------------------------------------------
+
+JDBC = Java Database Connectivity
+
+Used to connect Java applications with
+relational databases such as:
+
+MySQL
+PostgreSQL
+Oracle
+etc.
+
+
+========================================================
+JDBC BASIC FLOW
+========================================================
+
+Java Application
+       ↓
+JDBC Driver
+       ↓
+Database
+
+
+Main JDBC steps:
+
+1. Create Connection
+2. Create Statement / PreparedStatement
+3. Execute SQL
+4. Process ResultSet
+5. Close resources
+
+
+========================================================
+CONNECTION
+========================================================
+
+Connection represents the connection between
+Java application and database.
+
+Example:
+
+Connection connection =
+        DriverManager.getConnection(
+                url,
+                username,
+                password
+        );
+
+
+========================================================
+DATABASE URL
+========================================================
+
+Example:
+
+jdbc:mysql://localhost:3306/employee_db
+
+
+jdbc
+→ JDBC protocol
+
+mysql
+→ MySQL database
+
+localhost
+→ Database is running locally
+
+3306
+→ MySQL default port
+
+employee_db
+→ Database name
+
+
+========================================================
+IMPORTANT JDBC CLASSES
+========================================================
+
+Connection
+→ Database connection
+
+DriverManager
+→ Creates database connection
+
+PreparedStatement
+→ Executes parameterized SQL
+
+ResultSet
+→ Contains data returned by SELECT
+
+
+========================================================
+IMPORTANT
+========================================================
+
+For learning:
+
+username/password can be written directly.
+
+Real applications:
+
+DO NOT hard-code credentials.
+
+Use configuration/environment variables.
+
+
+========================================================
+*/

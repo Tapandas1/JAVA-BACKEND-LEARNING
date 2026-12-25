@@ -1,0 +1,122 @@
+/*
+========================================================
+                JDBC - PREPARED STATEMENT
+========================================================
+
+
+WHAT IS PreparedStatement?
+--------------------------------------------------------
+
+PreparedStatement is used to execute SQL queries
+with parameters/placeholders.
+
+
+Example:
+
+String sql =
+    "INSERT INTO employees " +
+    "(name, salary) " +
+    "VALUES (?, ?)";
+
+
+The ? represents a placeholder.
+
+
+========================================================
+SETTING VALUES
+========================================================
+
+statement.setString(1, "Rahul");
+
+statement.setDouble(2, 50000);
+
+
+The number represents the ? position.
+
+
+SQL:
+
+VALUES (?, ?)
+        ↓   ↓
+        1   2
+
+
+========================================================
+COMMON METHODS
+========================================================
+
+setString()
+setInt()
+setDouble()
+setBoolean()
+setDate()
+
+
+========================================================
+EXECUTION
+========================================================
+
+INSERT
+UPDATE
+DELETE
+
+→ executeUpdate()
+
+
+SELECT
+
+→ executeQuery()
+
+
+========================================================
+WHY PreparedStatement?
+========================================================
+
+1. Helps prevent SQL Injection
+
+2. Handles parameters safely
+
+3. Cleaner code
+
+4. Better than manually concatenating
+   user input into SQL
+
+
+========================================================
+IMPORTANT
+========================================================
+
+Avoid:
+
+"SELECT * FROM employees WHERE name = '"
++ name
++ "'"
+
+
+Prefer:
+
+"SELECT * FROM employees WHERE name = ?"
+
+
+Then:
+
+statement.setString(1, name);
+
+
+========================================================
+JDBC FLOW
+========================================================
+
+Connection
+    ↓
+PreparedStatement
+    ↓
+Set parameters
+    ↓
+executeUpdate() / executeQuery()
+    ↓
+Database
+
+
+========================================================
+*/

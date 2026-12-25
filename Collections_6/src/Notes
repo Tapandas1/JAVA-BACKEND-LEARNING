@@ -1,0 +1,150 @@
+========================================================
+                    COLLECTIONS
+========================================================
+
+
+LIST
+--------------------------------------------------------
+
+Allows duplicates
+Maintains order
+Index-based
+
+        List
+          |
+    -------------
+    |           |
+ArrayList   LinkedList
+
+
+ArrayList
+→ common general-purpose List
+
+LinkedList
+→ linked nodes, useful for certain insertion/removal patterns
+
+
+
+SET
+--------------------------------------------------------
+
+Does NOT allow duplicates
+
+        Set
+         |
+   ----------------
+   |       |      |
+HashSet LinkedHashSet TreeSet
+
+
+HashSet
+→ unique
+→ no guaranteed order
+
+LinkedHashSet
+→ unique
+→ insertion order
+
+TreeSet
+→ unique
+→ sorted order
+
+
+
+MAP
+--------------------------------------------------------
+
+Stores:
+
+KEY → VALUE
+
+        Map
+         |
+   -------------------------
+   |           |           |
+HashMap  LinkedHashMap  TreeMap
+
+
+HashMap
+→ fast lookup
+→ no guaranteed order
+
+LinkedHashMap
+→ insertion order
+
+TreeMap
+→ sorted by key
+
+
+
+ITERATOR
+--------------------------------------------------------
+
+Used to traverse collections.
+
+hasNext()
+next()
+remove()
+
+
+
+LISTITERATOR
+--------------------------------------------------------
+
+Used with List.
+
+Forward:
+hasNext()
+next()
+
+Backward:
+hasPrevious()
+previous()
+
+Also:
+add()
+set()
+remove()
+
+
+
+COMPARABLE
+--------------------------------------------------------
+
+Natural/default sorting.
+
+implements Comparable<T>
+
+compareTo()
+
+
+
+COMPARATOR
+--------------------------------------------------------
+
+External/custom sorting.
+
+Comparator<T>
+
+compare()
+
+Can have multiple sorting strategies.
+
+
+
+COLLECTIONS
+--------------------------------------------------------
+
+Utility class.
+
+sort()
+reverse()
+min()
+max()
+frequency()
+swap()
+fill()
+binarySearch()
+
+
+========================================================

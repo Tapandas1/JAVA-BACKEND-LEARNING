@@ -1,0 +1,235 @@
+/*
+========================================================
+              JDBC COMPLETE NOTES
+========================================================
+
+
+1. JDBC
+--------------------------------------------------------
+
+JDBC = Java Database Connectivity
+
+Used by Java applications to communicate
+with relational databases.
+
+Flow:
+
+Java
+ ↓
+JDBC
+ ↓
+MySQL
+
+
+========================================================
+2. DRIVER
+========================================================
+
+MySQL JDBC driver:
+
+mysql-connector-j
+
+
+Maven dependency:
+
+com.mysql:mysql-connector-j
+
+
+========================================================
+3. CONNECTION
+========================================================
+
+Connection represents a connection
+between Java and the database.
+
+Example:
+
+Connection connection =
+    DriverManager.getConnection(
+        url,
+        username,
+        password
+    );
+
+
+========================================================
+4. PREPAREDSTATEMENT
+========================================================
+
+Used for SQL queries with parameters.
+
+Example:
+
+String sql =
+    "SELECT * FROM employees " +
+    "WHERE id = ?";
+
+
+PreparedStatement statement =
+    connection.prepareStatement(sql);
+
+
+statement.setInt(1, 10);
+
+
+========================================================
+5. RESULTSET
+========================================================
+
+Used to read results returned by SELECT.
+
+Example:
+
+ResultSet result =
+    statement.executeQuery();
+
+
+while (result.next()) {
+
+    int id =
+        result.getInt("id");
+
+    String name =
+        result.getString("name");
+}
+
+
+========================================================
+6. EXECUTION METHODS
+========================================================
+
+SELECT:
+
+executeQuery()
+    ↓
+ResultSet
+
+
+INSERT:
+
+executeUpdate()
+
+
+UPDATE:
+
+executeUpdate()
+
+
+DELETE:
+
+executeUpdate()
+
+
+========================================================
+7. TRY-WITH-RESOURCES
+========================================================
+
+Automatically closes resources.
+
+Example:
+
+try (
+    Connection connection = ...;
+    PreparedStatement statement = ...;
+    ResultSet result = ...
+) {
+
+    // database operations
+
+}
+
+
+========================================================
+8. CRUD
+========================================================
+
+C → CREATE → INSERT
+
+R → READ → SELECT
+
+U → UPDATE → UPDATE
+
+D → DELETE → DELETE
+
+
+========================================================
+9. DAO
+========================================================
+
+DAO = Data Access Object
+
+Responsible for database operations.
+
+Example:
+
+EmployeeDAO
+
+    addEmployee()
+
+    getAllEmployees()
+
+    getEmployeeById()
+
+    updateEmployee()
+
+    deleteEmployee()
+
+
+========================================================
+10. MODEL
+========================================================
+
+Employee class represents employee data.
+
+Example:
+
+Employee employee =
+    new Employee(
+        "Rahul",
+        "rahul@gmail.com",
+        50000,
+        "IT"
+    );
+
+
+========================================================
+11. PROJECT FLOW
+========================================================
+
+Main
+ ↓
+EmployeeDAO
+ ↓
+DBConnection
+ ↓
+JDBC
+ ↓
+MySQL
+
+
+========================================================
+12. IMPORTANT SECURITY
+========================================================
+
+Prefer:
+
+PreparedStatement
+
+
+Avoid building SQL using
+string concatenation with user input.
+
+
+Bad:
+
+"SELECT * FROM employees WHERE id = "
++ userInput;
+
+
+Good:
+
+"SELECT * FROM employees WHERE id = ?"
+
+
+========================================================
+*/

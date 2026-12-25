@@ -1,0 +1,194 @@
+/*
+========================================================
+                    FINAL IN JAVA
+========================================================
+
+
+1. FINAL VARIABLE
+--------------------------------------------------------
+
+final means the variable cannot be reassigned
+after it has been initialized.
+
+Example:
+
+final int employeeId = 101;
+
+
+// ❌ NOT ALLOWED
+
+employeeId = 102;
+
+
+--------------------------------------------------------
+FINAL VARIABLE WITH CONSTRUCTOR
+--------------------------------------------------------
+
+A final variable can be assigned inside a constructor.
+
+Example:
+
+final int employeeId;
+
+public Employee(int employeeId) {
+
+    this.employeeId = employeeId;
+}
+
+The value can be assigned once.
+
+
+// ❌ NOT ALLOWED AFTER THAT
+
+this.employeeId = 102;
+
+
+
+========================================================
+2. FINAL METHOD
+========================================================
+
+A final method cannot be overridden by a child class.
+
+Parent:
+
+public final void displayEmployeeId() {
+
+}
+
+
+Child:
+
+// ❌ NOT ALLOWED
+
+@Override
+public void displayEmployeeId() {
+
+}
+
+
+Why use it?
+
+When we want to make sure that a particular
+method's implementation cannot be changed by
+child classes.
+
+
+
+========================================================
+3. FINAL CLASS
+========================================================
+
+A final class cannot be inherited.
+
+Example:
+
+public final class SecurityConfig {
+
+}
+
+
+Child:
+
+// ❌ NOT ALLOWED
+
+public class MyConfig extends SecurityConfig {
+
+}
+
+
+
+========================================================
+4. STATIC + FINAL
+========================================================
+
+static
+→ belongs to the class
+
+final
+→ cannot be changed
+
+Together:
+
+static final
+→ class-level constant
+
+Example:
+
+public static final String COMPANY_NAME = "TCS";
+
+
+Access:
+
+Company.COMPANY_NAME;
+
+
+No object is required.
+
+
+========================================================
+5. QUICK MEMORY
+========================================================
+
+final VARIABLE
+→ Cannot change/reassign value
+
+final METHOD
+→ Cannot override
+
+final CLASS
+→ Cannot extend/inherit
+
+static final
+→ Class-level constant
+
+
+========================================================
+6. COMMON INDUSTRY EXAMPLES
+========================================================
+
+public static final int MAX_RETRY = 3;
+
+public static final String ROLE_ADMIN = "ADMIN";
+
+public static final String STATUS_ACTIVE = "ACTIVE";
+
+
+========================================================
+7. VERY IMPORTANT SPRING EXAMPLE
+========================================================
+
+Later in Spring Boot we will see:
+
+private final EmployeeRepository employeeRepository;
+
+
+This means the repository reference is assigned
+once, usually through constructor injection.
+
+Example:
+
+public EmployeeService(
+        EmployeeRepository employeeRepository
+) {
+
+    this.employeeRepository = employeeRepository;
+}
+
+
+========================================================
+FINAL SUMMARY
+========================================================
+
+final
+  |
+  |-- variable → cannot reassign
+  |
+  |-- method   → cannot override
+  |
+  |-- class    → cannot extend
+  |
+  └-- static final → constant shared by the class
+
+========================================================
+*/
